@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Todo App</string>
+    <string name="add_task">Add Task</string>
+    <string name="edit_task">Edit Task</string>
+    <string name="delete_task">Delete Task</string>
+    <string name="task_title">Task Title</string>
+    <string name="task_description">Description</string>
+    <string name="task_category">Category</string>
+    <string name="task_priority">Priority</string>
+    <string name="task_due_date">Due Date</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete">Delete</string>
+    <string name="search_tasks">Search Tasks</string>
+    <string name="filter_tasks">Filter Tasks</string>
+    <string name="statistics">Statistics</string>
+    <string name="clear_completed">Clear Completed</string>
+    <string name="no_tasks_yet">No tasks yet</string>
+    <string name="add_first_task">Tap the + button to add your first task</string>
+    <string name="task_deleted">Task deleted</string>
+    <string name="task_saved">Task saved</string>
+    <string name="completed_tasks_cleared">Completed tasks cleared</string>
+</resources> 

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="colorPrimary">#6200EE</color>
+    <color name="colorPrimaryDark">#3700B3</color>
+    <color name="colorAccent">#03DAC5</color>
+    <color name="colorSecondary">#03DAC5</color>
+    <color name="colorSecondaryVariant">#018786</color>
+    
+    <!-- Priority Colors -->
+    <color name="priorityUrgent">#F44336</color>
+    <color name="priorityHigh">#FF6B35</color>
+    <color name="priorityMedium">#FFA500</color>
+    <color name="priorityLow">#4CAF50</color>
+    
+    <!-- Status Colors -->
+    <color name="statusCompleted">#4CAF50</color>
+    <color name="statusPending">#FF9800</color>
+    <color name="statusOverdue">#F44336</color>
+    
+    <!-- Background Colors -->
+    <color name="backgroundColor">#FAFAFA</color>
+    <color name="surfaceColor">#FFFFFF</color>
+    
+    <!-- Text Colors -->
+    <color name="textPrimary">#212121</color>
+    <color name="textSecondary">#757575</color>
+    <color name="textHint">#BDBDBD</color>
+</resources> 

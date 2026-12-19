@@ -238,79 +238,6 @@ The Android code is an incomplete snapshot rather than a verified, build-ready a
 
 ---
 
-## Project directory guide
-
-All projects are stored under `IdeaProjects/` in the supplied archive.
-
-| Project folder | What it contains | Main concepts practised |
-|---|---|---|
-| `car_class/` | A `car` class with two separately created car objects | Classes, properties, methods, objects, string templates |
-| `classandobject.kt/` | A `smartdevice` class and one device object | Classes, properties, methods, object creation |
-| `coroutnes/` | A simulated API call with a delay | Coroutines, `runBlocking`, `suspend`, `delay` |
-| `demo/` | Traffic-light message selection | `when`, multiple matching values, Gradle project setup |
-| `kotlin_fundamental/` | Small programs for basic syntax, flow, functions, loops, collections, maps, input and lambdas | Kotlin foundations and functional collection operations |
-| `kotlin_fundamentals-9-21/` | Contact, interface/abstract-class and task-filtering examples | Nullable properties, Elvis operator, inheritance, interfaces, abstract classes, `filter`, `map`, `forEach` |
-| `lambda_file/` | A combined daily-practice program | Lambda function types, filtering, string operations, palindrome logic, recursion, averages |
-| `list/` | Array and list exercises | Min/max, even/odd counts, duplicate removal, reversing, pairs |
-| `null/` | Nullable actor-name examples | Nullable types, null checks, safe calls, Elvis operator |
-| `random_number_generator/` | Console number-guessing game | Random values, input, loops, `when`, `break`, `continue` |
-| `salary/` | Salary calculation, bank-account example, palindrome and prime checks | Conditions, classes, arithmetic, loops, algorithms |
-| `string_interpolation/` | String templates, numeric ranges and nested-loop experiments | String interpolation, ranges, nested loops |
-| `todo/` | Basic and enhanced CLI To-Do code, tests, guide, and an Android app source folder | Data classes, mutable collections, input validation, file handling, JUnit, Room, MVVM-style separation |
-| `Todo_list/` | Menu-driven console To-Do application | Data classes, mutable lists, menu loops, CRUD operations, validation |
-| `welcom_back/` | Small function, `when`, and string-template exercises | Functions, conditionals, string interpolation |
-
-### Key files in the To-Do projects
-
-| File | Purpose |
-|---|---|
-| `todo/src/main/kotlin/Main.kt` | Basic command-line To-Do menu with add, list, complete and remove operations |
-| `todo/src/main/kotlin/EnhancedTodoApp.kt` | Extended task model with category, due date, priority, description, filters, search, statistics and file read/write attempts |
-| `todo/src/test/kotlin/TodoAppTest.kt` | JUnit tests for task behaviour and console output |
-| `Todo_list/src/Main.kt` | Another standalone menu-driven To-Do implementation |
-| `todo/android-app/app/src/main/java/com/example/todoapp/` | Android Activity, Adapter, Room data layer, Repository and ViewModel |
-
----
-
-## Current status and items to fix
-
-This is a learning archive, so some files are experiments or unfinished exercises. I am keeping these notes visible so the repository does not claim more than the code currently demonstrates.
-
-1. **Enhanced console To-Do:** `todo/src/main/kotlin/EnhancedTodoApp.kt` contains incomplete expressions, including `appendLine("="50)`, `appendLine("="  30)`, and `(completed 100.0 / total)`. These need correction before this file can compile. The file is named `tasks.json`, but the current save function writes pipe-separated text rather than JSON.
-2. **Android To-Do snapshot:** `MainActivity.kt` references `AddTaskDialogFragment` and `TaskDetailsDialogFragment`, which are not present in the supplied archive. The menu XML also references drawable icons that are not included, and the manifest references XML/launcher resources not present in the archived source list. Search currently displays a message rather than filtering the list, and the overdue filter is marked as not implemented. The adapter also declares its long-click callback as `(Task) -> Boolean`, but `MainActivity` passes a callback that calls `showDeleteDialog()` and returns `Unit`; those types need to be made consistent. The Android folder should therefore be treated as an architecture experiment, not a verified finished app.
-3. **Number guessing range:** `Random.nextInt(1, 100)` generates values from 1 through 99 because the upper bound is exclusive, although the prompt says 1 to 100. The input conversion also uses `toInt()`, which can throw for non-numeric text.
-4. **Prime-number exercise:** `salary/src/prime_no.kt` prints a non-prime message for values below 2 but does not stop execution, so those values can later be reported as prime. Its `2 until prime / 2` range also misses the divisor 2 when the input is 4.
-5. **Bank-account exercise:** `salary/src/bank_account.kt` checks that a withdrawal amount is positive but does not check whether the account has enough balance. It can therefore produce a negative balance.
-6. **Traffic-light example:** `demo/src/main/kotlin/Main.kt` assigns `"Amber  "` with trailing spaces, so it does not match the `"Amber"` branch as written.
-7. **Nested-loop experiments:** `string_interpolation/cob.kt` and `conditions.kt` use `i` in the range `i..5` before `i` has been defined. These files need an initial range value, such as `1..5`.
-8. **Array/list label:** `kotlin_fundamental/src/collections.kt` labels `shapes[1]` as the last item, but index `1` is the second item in the three-element list.
-9. **Empty exercise file:** `list/src/assending_order.kt` is empty and does not yet contain an ascending-order implementation.
-10. **Testing improvement:** `TodoAppTest.kt` contains test-local helper implementations for some task operations. A future improvement is to move the task logic into reusable functions/classes and have tests call that same production logic directly.
-
----
-
-## Running the examples
-
-The folders are separate exercises and may each contain a `main()` function. Run one example at a time rather than trying to launch the entire archive as one application.
-
-### Option 1: IntelliJ IDEA
-
-1. Open the specific project folder you want to practise.
-2. Open the `.kt` file containing the example's `main()` function.
-3. Select the run icon beside `main()` or create a run configuration for that file.
-4. Check that the project uses a compatible JDK and Kotlin setup.
-
-### Option 2: Kotlin command line
-
-For a standalone Kotlin file, with the Kotlin compiler and a JDK installed:
-
-```bash
-kotlinc path/to/Main.kt -include-runtime -d app.jar
-java -jar app.jar
-```
-
-Replace `path/to/Main.kt` with the file you want to run. Some projects use external dependencies (for example, the coroutine example) and need their Gradle configuration and dependencies rather than the standalone command above.
-
 ### To-Do project note
 
 The basic console To-Do code is in `todo/src/main/kotlin/Main.kt` and the separate menu implementation is in `Todo_list/src/Main.kt`. The enhanced console source and Android source currently need the fixes listed above before they should be treated as runnable projects. The archived `todo` folder does not include a Gradle wrapper, even though its `run.bat` script expects `gradlew.bat` to exist.
@@ -330,17 +257,6 @@ The basic console To-Do code is in `todo/src/main/kotlin/Main.kt` and the separa
 
 ---
 
-## What I want to practise next
-
-- Correct the unfinished examples and add test cases for edge conditions.
-- Improve input validation and avoid unsafe conversions where user input is involved.
-- Strengthen OOP design by making state private and validating changes through methods.
-- Refactor repeated code into reusable functions and classes.
-- Test the same business logic that the application actually runs.
-- Complete the Android To-Do screens and resources, then verify the Room/ViewModel/RecyclerView flow on an emulator or device.
-- Add clear examples of sorting, searching, exception handling and more coroutine-based work.
-
----
 
 ## Learning principle
 
